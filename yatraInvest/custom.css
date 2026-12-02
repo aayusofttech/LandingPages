@@ -1,0 +1,49 @@
+/* sectors single-row horizontal story track */
+.sectors {
+  padding-top: 120px;
+  padding-bottom: 120px;
+  overflow: hidden;
+}
+.sectors .sec-head {
+  padding: 0 5vw;
+}
+.h-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 24px;
+  padding: 8px 5vw 24px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 5vw;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.h-track::-webkit-scrollbar {
+  display: none;
+}
+.panel {
+  position: relative;
+  flex: 0 0 min(540px, 82vw);
+  width: min(540px, 82vw);
+  height: min(620px, 74vh);
+  min-height: 460px;
+  scroll-snap-align: start;
+  border: 1px solid var(--faint);
+  background: linear-gradient(160deg, var(--char-2), var(--char) 60%);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#htrack,
+#htrack .panel {
+  touch-action: pan-x pan-y !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}

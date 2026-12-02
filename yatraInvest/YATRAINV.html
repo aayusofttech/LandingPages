@@ -131,8 +131,32 @@ section{position:relative}
 /* sectors horizontal */
 .sectors{padding-top:120px;overflow:hidden}
 .sectors .sec-head{padding:0 5vw}
-.h-track{display:flex;gap:2.5vw;padding:0 5vw 140px;width:max-content}
-.panel{position:relative;width:min(560px,78vw);height:min(640px,78vh);border:1px solid var(--faint);background:linear-gradient(160deg,var(--char-2),var(--char) 60%);padding:48px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transform-style:preserve-3d;transition:border-color .6s;will-change:transform}
+.h-track{
+  display:flex;
+  /* flex-direction: column; */
+  gap:2.5vw;
+  padding:0 5vw 140px;
+  width:100%;
+  /* background: red; */
+      display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.panel{
+  position:relative;
+  width:min(560px,78vw);
+  height:min(640px,78vh);
+  border:1px solid var(--faint);
+  background:linear-gradient(160deg,var(--char-2),var(--char) 60%);
+  padding:48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  /* overflow:hidden;
+  transform-style:preserve-3d;
+  transition:border-color .6s;
+  will-change:transform */
+}
 .panel:hover{border-color:rgba(201,169,110,.45)}
 .panel .glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.22),transparent 65%);left:var(--mx,50%);top:var(--my,50%);transform:translate(-50%,-50%);opacity:0;transition:opacity .5s;pointer-events:none}
 .panel:hover .glow{opacity:1}
@@ -302,7 +326,16 @@ footer{padding:80px 5vw 40px;border-top:1px solid var(--faint);overflow:hidden}
   .stat p{font-size:9.5px;letter-spacing:.2em}
 
   /* swipe carousels */
-  .snap{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:14px;padding:4px 6vw 6px;scroll-padding:0 6vw}
+  .snap{
+    display:flex;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;gap:14px;
+    padding:4px 6vw 6px;
+    scroll-padding:0 6vw
+  }
   .snap::-webkit-scrollbar{display:none}
   .snap>*{scroll-snap-align:start;flex:0 0 84vw}
   .dots{display:flex;justify-content:center;gap:8px;margin-top:26px}
@@ -313,7 +346,9 @@ footer{padding:80px 5vw 40px;border-top:1px solid var(--faint);overflow:hidden}
   @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
 
   /* sectors */
-  .sectors{padding-top:90px;padding-bottom:110px}
+  .sectors{padding-top:90px;
+    /* padding-bottom:110px */
+  }
   .sectors .sec-head{padding:0 6vw}
   .h-track{width:auto}
   .panel{width:auto;height:auto;min-height:560px;padding:32px 28px}
@@ -467,12 +502,15 @@ footer{padding:80px 5vw 40px;border-top:1px solid var(--faint);overflow:hidden}
     <p class="lede rv">Each sector is chosen for one reason: it can compound for decades in Nepal and beyond. We take significant positions, sit on boards and build alongside founders and operators, because we are more than investors.</p>
   </div>
   <div class="swipe-hint">Swipe to explore</div>
-  <div class="h-track snap" id="htrack">
-    <div class="panel intro">
+
+
+      <!-- <div class="panel intro">
       <div class="idx">— Portfolio</div>
       <p class="lede" style="margin-top:24px">Drag your scroll. Each chapter of our portfolio is a long-term commitment to an industry that defines a nation.</p>
-    </div>
+    </div> -->
 
+
+  <div class="h-track snap" id="htrack">
     <article class="panel" data-tilt>
       <div class="glow"></div><div class="bignum">01</div>
       <div class="idx">01 — Energy</div>
@@ -539,11 +577,11 @@ footer{padding:80px 5vw 40px;border-top:1px solid var(--faint);overflow:hidden}
       </div>
     </article>
   </div>
-  <div class="dots" data-for="htrack"></div>
-  <div class="progress"><i id="hprog"></i></div>
+  <!-- <div class="dots" data-for="htrack"></div>
+  <div class="progress"><i id="hprog"></i></div> -->
 </section>
 
-<section class="approach wrap" id="approach">
+<!-- <section class="approach wrap" id="approach">
   <div class="sec-head">
     <h2 class="h2"><span class="line"><span>A disciplined</span></span><span class="line"><span><em>process.</em></span></span></h2>
     <p class="lede rv">Every investment follows the same rigorous path, from first conversation to long-term stewardship.</p>
@@ -554,14 +592,14 @@ footer{padding:80px 5vw 40px;border-top:1px solid var(--faint);overflow:hidden}
     <div class="step rv"><div class="n">03</div><h4>Structuring</h4><p>We design aligned capital structures with robust governance, matched to the risk profile of each opportunity.</p></div>
     <div class="step rv"><div class="n">04</div><h4>Stewardship</h4><p>We stay involved at board level, support operations and remain committed through every stage of growth.</p></div>
   </div>
-</section>
+</section> -->
 
 <section class="quote">
   <blockquote><span class="line"><span>“Enduring value is built</span></span><span class="line"><span>with <em>patience</em> and</span></span><span class="line"><span><em>discipline.</em>”</span></span></blockquote>
   <cite class="rv">— The Yatra Invest Philosophy</cite>
 </section>
 
-<section class="principles wrap" id="principles">
+<!-- <section class="principles wrap" id="principles">
   <div class="sec-head">
     <h2 class="h2"><span class="line"><span>What we</span></span><span class="line"><span><em>stand for.</em></span></span></h2>
     <p class="lede rv">Our principles are not slogans. They are the terms on which we accept capital and deploy it.</p>
@@ -572,13 +610,14 @@ footer{padding:80px 5vw 40px;border-top:1px solid var(--faint);overflow:hidden}
     <div class="pitem rv"><div class="n">III</div><h5>Governance as craft</h5><p>We hold ourselves to transparent reporting, independent oversight and institutional standards from the very first rupee.</p><div class="plus"></div></div>
     <div class="pitem rv"><div class="n">IV</div><h5>Nepal, then the world</h5><p>We build champions at home with the standards and ambition to compete on any stage.</p><div class="plus"></div></div>
   </div>
-</section>
+</section> -->
 
 <section class="leaders wrap" id="leadership">
   <div class="sec-head">
     <div>
-      <div class="eyebrow rv" style="margin-bottom:30px">Leadership</div>
-      <h2 class="h2"><span class="line"><span>The stewards</span></span><span class="line"><span><em>of the house.</em></span></span></h2>
+      <!-- <div class="eyebrow rv" style="margin-bottom:30px">Leadership</div> -->
+      <!-- <h2 class="h2"><span class="line"><span>The stewards</span></span><span class="line"><span><em>of the house.</em></span></span></h2> -->
+      <h2 class="h2"><span class="line"><span><em>Leadership</em></span></span></h2>
     </div>
     <p class="lede rv">A board that brings together long-term vision, financial discipline and institutional governance, accountable for every decision the house makes.</p>
   </div>
@@ -925,21 +964,21 @@ if(hasGsap){
     gsap.to(o,{v:+el.dataset.count,duration:2.4,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'},onUpdate:()=>el.textContent=Math.round(o.v)});
   });
   // horizontal sectors
-  const mm=gsap.matchMedia();
-  mm.add('(min-width:961px)',()=>{
-    const track=document.getElementById('htrack');
-    const dist=()=>track.scrollWidth-innerWidth;
-    const tw=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#sectors',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,
-      onUpdate:s=>document.getElementById('hprog').style.width=(s.progress*100)+'%'}});
-    gsap.utils.toArray('.panel[data-tilt]').forEach(pn=>{
-      gsap.from(pn.querySelector('.icon'),{rotate:-25,scale:.6,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:pn,containerAnimation:tw,start:'left 85%'}});
-      gsap.from(pn.querySelector('.bignum'),{x:120,ease:'none',scrollTrigger:{trigger:pn,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
-    });
-    return ()=>{};
-  });
-  mm.add('(max-width:960px)',()=>{
-    gsap.from('#htrack .panel[data-tilt]',{opacity:0,x:60,duration:1.3,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'#htrack',start:'top 85%'}});
-  });
+  // const mm=gsap.matchMedia();
+  // mm.add('(min-width:961px)',()=>{
+  //   const track=document.getElementById('htrack');
+  //   const dist=()=>track.scrollWidth-innerWidth;
+  //   const tw=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#sectors',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,
+  //     onUpdate:s=>document.getElementById('hprog').style.width=(s.progress*100)+'%'}});
+  //   gsap.utils.toArray('.panel[data-tilt]').forEach(pn=>{
+  //     gsap.from(pn.querySelector('.icon'),{rotate:-25,scale:.6,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:pn,containerAnimation:tw,start:'left 85%'}});
+  //     gsap.from(pn.querySelector('.bignum'),{x:120,ease:'none',scrollTrigger:{trigger:pn,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
+  //   });
+  //   return ()=>{};
+  // });
+  // mm.add('(max-width:960px)',()=>{
+  //   gsap.from('#htrack .panel[data-tilt]',{opacity:0,x:60,duration:1.3,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'#htrack',start:'top 85%'}});
+  // });
   // footer word
   gsap.from('.foot-word',{yPercent:40,opacity:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
   // parallax quote glow

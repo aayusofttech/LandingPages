@@ -199,10 +199,10 @@ section{position:relative}
 /* contact */
 .contact{padding:160px 0 120px;border-top:1px solid var(--faint)}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw}
-.addr{margin-top:60px;display:grid;gap:40px}
+.addr{margin-top:60px;display:grid;gap:4px}
 .addr .k{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
 .addr .v{font-family:var(--serif);font-size:30px;font-weight:300;line-height:1.3}
-.map{margin-top:50px;position:relative;height:220px;border:1px solid var(--faint);overflow:hidden;background:var(--char)}
+.map{margin-top:50px;position:relative;height:420px;border:1px solid var(--faint);overflow:hidden;background:var(--char)}
 .map svg{width:100%;height:100%}
 .map .pin{position:absolute;left:58%;top:46%;width:14px;height:14px;border-radius:50%;background:var(--gold);transform:translate(-50%,-50%)}
 .map .pin::before,.map .pin::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid var(--gold);animation:ping 2.6s var(--ease) infinite}
@@ -229,6 +229,224 @@ footer{padding:80px 5vw 40px;border-top:1px solid var(--faint);overflow:hidden}
 /* reveal states */
 .js-anim .rv{opacity:0;transform:translateY(40px)}
 .js-anim .line>span{transform:translateY(110%)}
+
+
+
+
+
+
+
+
+
+
+
+
+/* MAP NEW CSS  */
+.map {
+  margin-top: 50px;
+  position: relative;
+  height: 420px;
+  border: 1px solid var(--faint);
+  overflow: hidden;
+  background: var(--char);
+  transition: border-color .6s var(--ease), box-shadow .6s var(--ease);
+}
+
+.map:hover,
+.map.active {
+  border-color: rgba(201, 169, 110, .5);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .75), inset 0 0 80px rgba(201, 169, 110, .06);
+}
+
+.map svg.map-base {
+  width: 100%;
+  height: 100%;
+  transition: opacity .6s var(--ease), filter .6s var(--ease);
+}
+
+.map:hover svg.map-base,
+.map.active svg.map-base {
+  opacity: .55;
+}
+
+/* Real-time traffic canvas */
+#mapTrafficCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .65s var(--ease);
+  z-index: 2;
+}
+
+.map:hover #mapTrafficCanvas,
+.map.active #mapTrafficCanvas {
+  opacity: 1;
+}
+
+/* Architectural SAMA MARG building anchored at pin (58%, 46%) */
+.sama-building {
+  position: absolute;
+  left: 58%;
+  top: 46%;
+  width: 210px;
+  height: 200px;
+  transform: translate(-50%, -84%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sama-building svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sama-building .bld-plaza {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(.35);
+  transition: opacity .5s var(--ease), transform .75s var(--ease);
+}
+
+.sama-building .bld-tower {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(0) translateY(16px);
+  transition: opacity .45s var(--ease) .12s, transform .85s cubic-bezier(.16, 1, .3, 1) .12s;
+}
+
+.sama-building .bld-wins polygon {
+  transition: opacity .6s ease .45s;
+}
+
+.sama-building .bld-sign {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .5s var(--ease) .55s, transform .65s var(--ease) .55s;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, .85));
+}
+
+.sama-building .bld-beacon {
+  animation: beaconPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes beaconPulse {
+  0%, 100% { opacity: .35; r: 2.2; }
+  50% { opacity: 1; r: 3.6; }
+}
+
+/* Trigger construction on hover / active */
+.map:hover .sama-building .bld-plaza,
+.map.active .sama-building .bld-plaza {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.map:hover .sama-building .bld-tower,
+.map.active .sama-building .bld-tower {
+  opacity: 1;
+  transform: scaleY(1) translateY(0);
+}
+
+.map:hover .sama-building .bld-sign,
+.map.active .sama-building .bld-sign {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Original Pin & Label */
+.map .pin {
+  position: absolute;
+  left: 58%;
+  top: 46%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  transition: transform .45s var(--ease), background .35s, box-shadow .45s;
+}
+
+.map .pin::before,
+.map .pin::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  animation: ping 2.6s var(--ease) infinite;
+}
+
+.map .pin::after {
+  animation-delay: 1.3s;
+}
+
+.map:hover .pin,
+.map.active .pin {
+  background: var(--gold-2);
+  box-shadow: 0 0 24px rgba(232, 213, 168, .95);
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+@keyframes ping {
+  from { transform: scale(.3); opacity: 1; }
+  to { transform: scale(2.2); opacity: 0; }
+}
+
+.map .lbl {
+  position: absolute;
+  left: calc(58% + 24px);
+  top: calc(46% - 9px);
+  font-size: 10px;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform .5s var(--ease), color .4s;
+}
+
+.map .map-open-hint {
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: var(--gold-2);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity .4s var(--ease) .25s, transform .45s var(--ease) .25s;
+}
+
+.map:hover .lbl,
+.map.active .lbl {
+  transform: translate(6px, 8px);
+  color: var(--gold-2);
+}
+
+.map:hover .map-open-hint,
+.map.active .map-open-hint {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rv {
+  opacity: 0;
+  transform: translateY(40px);
+}
+/* MAP NEW CSS END */
+
+
+
+
+
+
+
 
 /* mobile-only components (hidden on desktop) */
 .mmenu,.mbar,.dots,.swipe-hint{display:none}

@@ -335,8 +335,8 @@
     $('#sd3').style.setProperty('--sa', (p * 3240).toFixed(0));
 
     $('#dv1').textContent = Math.round(212 * p);
-    $('#dv2').textContent = Math.round(150 * p);
-    $('#dv3').textContent = fmtK(100000 * p);
+    $('#dv2').textContent = Math.round(212 * p);
+    $('#dv3').textContent = fmtK(201092 * p);
   }
 
   var ticking = false;

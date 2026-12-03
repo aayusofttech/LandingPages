@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="custom.css?v=20261128">
-<link rel="stylesheet" href="style.css?v=20261128">
+<link rel="stylesheet" href="custom.css?v=202611282">
+<link rel="stylesheet" href="style.css?v=202611282">
 </head>
 <body>
 <div class="grain"></div>
@@ -29,8 +29,8 @@
   <div class="nav-links" id="navlinks">
     <a href="#about" data-hover>House</a>
     <a href="#sectors" data-hover>Sectors</a>
-    <a href="#approach" data-hover>Approach</a>
-    <a href="#principles" data-hover>Principles</a>
+    <!-- <a href="#approach" data-hover>Approach</a> -->
+    <!-- <a href="#principles" data-hover>Principles</a> -->
     <a href="#leadership" data-hover>Leadership</a>
     <a href="#contact" data-hover>Contact</a>
   </div>
@@ -42,8 +42,8 @@
   <div class="mm-links">
     <a href="#about"><i>01</i>House</a>
     <a href="#sectors"><i>02</i>Sectors</a>
-    <a href="#approach"><i>03</i>Approach</a>
-    <a href="#principles"><i>04</i>Principles</a>
+    <!-- <a href="#approach"><i>03</i>Approach</a> -->
+    <!-- <a href="#principles"><i>04</i>Principles</a> -->
     <a href="#leadership"><i>05</i>Leadership</a>
     <a href="#contact"><i>06</i>Contact</a>
   </div>
@@ -274,12 +274,14 @@
   <div class="contact-grid">
     <div>
       <div class="eyebrow rv" style="margin-bottom:30px">Private Enquiries</div>
-      <h2 class="h2"><span class="line"><span>Begin the</span></span><span class="line"><span><em>journey.</em></span></span></h2>
+      <h2 class="h2"><span class="line"><span>Begin the <span><em>journey.</em></span></span></span></h2>
       <div class="addr">
-        <div class="rv"><div class="k">Yatra Invest Pvt. Ltd. · Head Office</div><div class="v">Samarg, Naxal<br>Kathmandu, Nepal</div></div>
+        <div class="rv"><div class="k">Yatra Invest Pvt. Ltd. · Head Office</div><div class="v">Samarg, Naxal Kathmandu, Nepal</div></div>
         <div class="rv"><div class="k">Office Hours</div><div class="v" style="font-size:22px">Sunday – Friday · 10:00 – 18:00 NPT</div></div>
+        <div class="rv"><div class="k">Mail Us at</div><div class="v" style="font-size:22px">malunhydro@gmail.com</div></div>
+        <div class="rv"><div class="k">Ph. No.</div><div class="v" style="font-size:22px">0097714102710</div></div>
       </div>
-      <div class="map rv">
+      <!-- <div class="map rv">
         <svg viewBox="0 0 600 220" preserveAspectRatio="none">
           <g stroke="rgba(201,169,110,.14)" fill="none" stroke-width="1">
             <path d="M0 60 C120 40 200 90 340 70 S520 30 600 50"/><path d="M0 130 C100 120 230 160 360 120 S520 100 600 140"/>
@@ -289,16 +291,138 @@
           <g stroke="rgba(243,237,226,.05)"><path d="M0 20H600M0 40H600M0 80H600M0 100H600M0 150H600M0 200H600"/></g>
         </svg>
         <div class="pin"></div><div class="lbl">Samarg · Naxal</div>
-      </div>
+      </div> -->
     </div>
     <form id="enq" novalidate>
-      <div class="field rv"><input id="f1" placeholder=" " required><label for="f1">Full name</label></div>
+      <!-- <div class="field rv"><input id="f1" placeholder=" " required><label for="f1">Full name</label></div>
       <div class="field rv"><input id="f2" placeholder=" "><label for="f2">Organisation</label></div>
       <div class="field rv"><input id="f3" type="email" placeholder=" " required><label for="f3">Email</label></div>
       <div class="field rv"><select id="f4"><option>Hydropower</option><option>Hospitality</option><option>IT &amp; AI</option><option>Manufacturing</option><option>Startups</option><option>Sports</option><option>Co-investment / Partnership</option></select><label for="f4">Area of interest</label></div>
       <div class="field rv"><textarea id="f5" placeholder=" "></textarea><label for="f5">Message</label></div>
       <div class="rv"><button type="submit" class="btn" data-hover data-magnetic>Submit Enquiry <span class="arr"></span></button></div>
-      <div class="form-note" id="fnote"></div>
+      <div class="form-note" id="fnote"></div> -->
+            <!-- <div class="map rv">
+        <svg viewBox="0 0 600 220" preserveAspectRatio="none">
+          <g stroke="rgba(201,169,110,.14)" fill="none" stroke-width="1">
+            <path d="M0 60 C120 40 200 90 340 70 S520 30 600 50"/><path d="M0 130 C100 120 230 160 360 120 S520 100 600 140"/>
+            <path d="M80 0 C90 80 60 150 100 220"/><path d="M250 0 C240 70 290 140 260 220"/><path d="M420 0 C440 90 400 140 430 220"/>
+            <path d="M0 190 L600 170" /><path d="M520 0 L480 220"/>
+          </g>
+          <g stroke="rgba(243,237,226,.05)"><path d="M0 20H600M0 40H600M0 80H600M0 100H600M0 150H600M0 200H600"/></g>
+        </svg>
+        <a href="https://maps.app.goo.gl/2TjfPKSDvVCsF9KC9" target="_blank" class="pin"></a><div class="lbl">Samarg · Naxal</div>
+      </div> -->
+
+
+      <div class="map rv" id="yatraMap">
+  <!-- Existing minimalist street & grid SVG -->
+  <svg class="map-base" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="rgba(201,169,110,.14)" fill="none" stroke-width="1">
+      <path d="M0 60 C120 40 200 90 340 70 S520 30 600 50"/>
+      <path d="M0 130 C100 120 230 160 360 120 S520 100 600 140"/>
+      <path d="M80 0 C90 80 60 150 100 220"/>
+      <path d="M250 0 C240 70 290 140 260 220"/>
+      <path d="M420 0 C440 90 400 140 430 220"/>
+      <path d="M0 190 L600 170"/>
+      <path d="M520 0 L480 220"/>
+    </g>
+    <g stroke="rgba(243,237,226,.05)">
+      <path d="M0 20H600M0 40H600M0 80H600M0 100H600M0 150H600M0 200H600"/>
+    </g>
+  </svg>
+
+  <!-- Real-time traffic canvas (cars, trucks, bikes, cycles) -->
+  <canvas id="mapTrafficCanvas" aria-hidden="true"></canvas>
+
+  <!-- Real-time architectural building rising at pinned location (58%, 46%) -->
+  <div class="sama-building" aria-hidden="true">
+    <svg viewBox="0 0 220 210" fill="none">
+      <defs>
+        <linearGradient id="bldLeft" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#221e17"/>
+          <stop offset="100%" stop-color="#0b0c10"/>
+        </linearGradient>
+        <linearGradient id="bldRight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#171920"/>
+          <stop offset="100%" stop-color="#08090c"/>
+        </linearGradient>
+        <linearGradient id="bldRoof" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e8d5a8" stop-opacity=".45"/>
+          <stop offset="100%" stop-color="#8a7146" stop-opacity=".18"/>
+        </linearGradient>
+        <radialGradient id="plazaGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#c9a96e" stop-opacity=".32"/>
+          <stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Plaza ground aura -->
+      <ellipse class="bld-plaza" cx="110" cy="176" rx="86" ry="26" fill="url(#plazaGlow)"/>
+      <polygon class="bld-plaza" points="110,152 174,174 110,196 46,174" stroke="rgba(201,169,110,.45)" stroke-width="1" fill="rgba(13,15,19,.85)"/>
+
+      <!-- Rising isometric tower -->
+      <g class="bld-tower">
+        <!-- Left sunlit gold-tinted facade -->
+        <polygon points="56,64 110,84 110,186 56,166" fill="url(#bldLeft)" stroke="rgba(232,213,168,.65)" stroke-width="1.1"/>
+        <!-- Right shadow glass facade -->
+        <polygon points="110,84 164,64 164,166 110,186" fill="url(#bldRight)" stroke="rgba(201,169,110,.5)" stroke-width="1.1"/>
+        <!-- Isometric Roof -->
+        <polygon points="110,44 164,64 110,84 56,64" fill="url(#bldRoof)" stroke="#e8d5a8" stroke-width="1.1"/>
+
+        <!-- Architectural vertical mullions & floor slabs -->
+        <g class="bld-grid" stroke="rgba(201,169,110,.26)" stroke-width=".8">
+          <line x1="74" y1="71" x2="74" y2="173"/>
+          <line x1="92" y1="77" x2="92" y2="179"/>
+          <line x1="128" y1="77" x2="128" y2="179"/>
+          <line x1="146" y1="71" x2="146" y2="173"/>
+          <polyline points="56,88 110,108 164,88"/>
+          <polyline points="56,112 110,132 164,112"/>
+          <polyline points="56,136 110,156 164,136"/>
+        </g>
+
+        <!-- Illuminated warm interior windows -->
+        <g class="bld-wins">
+          <polygon points="61,72 70,75 70,84 61,81" fill="#e8d5a8" opacity=".75"/>
+          <polygon points="78,78 88,82 88,91 78,87" fill="#c9a96e" opacity=".45"/>
+          <polygon points="96,85 105,88 105,97 96,94" fill="#e8d5a8" opacity=".85"/>
+
+          <polygon points="61,96 70,99 70,108 61,105" fill="#c9a96e" opacity=".5"/>
+          <polygon points="78,102 88,106 88,115 78,111" fill="#e8d5a8" opacity=".9"/>
+          <polygon points="96,109 105,112 105,121 96,118" fill="#c9a96e" opacity=".4"/>
+
+          <polygon points="61,120 70,123 70,132 61,129" fill="#e8d5a8" opacity=".8"/>
+          <polygon points="78,126 88,130 88,139 78,135" fill="#c9a96e" opacity=".55"/>
+
+          <!-- Right facade windows -->
+          <polygon points="115,88 124,85 124,94 115,97" fill="#c9a96e" opacity=".55"/>
+          <polygon points="132,82 142,78 142,87 132,91" fill="#e8d5a8" opacity=".75"/>
+          <polygon points="115,112 124,109 124,118 115,121" fill="#e8d5a8" opacity=".7"/>
+          <polygon points="150,99 159,96 159,105 150,108" fill="#c9a96e" opacity=".6"/>
+          <polygon points="132,130 142,126 142,135 132,139" fill="#e8d5a8" opacity=".65"/>
+        </g>
+
+        <!-- Grand Entrance Portal -->
+        <polygon points="96,158 110,163 110,186 96,181" fill="#e8d5a8" opacity=".85"/>
+        <polygon points="110,163 124,158 124,181 110,186" fill="#c9a96e" opacity=".55"/>
+
+        <!-- Crown & Spire -->
+        <polygon points="110,50 142,62 110,74 78,62" fill="#14171c" stroke="#e8d5a8" stroke-width=".9"/>
+        <line class="bld-spire" x1="110" y1="62" x2="110" y2="24" stroke="#e8d5a8" stroke-width="1.3"/>
+        <circle class="bld-beacon" cx="110" cy="23" r="2.6" fill="#e8d5a8"/>
+      </g>
+
+      <!-- Architectural Facade Sign: SAMA MARG -->
+      <g class="bld-sign">
+        <rect x="46" y="34" width="128" height="22" rx="2" fill="rgba(6,7,10,.92)" stroke="#c9a96e" stroke-width="1"/>
+        <text x="110" y="48.5" text-anchor="middle" fill="#e8d5a8" font-family="Manrope, sans-serif" font-size="9.5" font-weight="600" letter-spacing="3.2">YATRA INVEST</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Original Pin & Label -->
+  <a href="https://maps.app.goo.gl/2TjfPKSDvVCsF9KC9" target="_blank" rel="noopener noreferrer" class="pin" aria-label="Open Sama Marg, Naxal in Google Maps"></a>
+  <a href="https://maps.app.goo.gl/2TjfPKSDvVCsF9KC9" target="_blank" rel="noopener noreferrer" class="lbl">Samarg · Naxal <span class="map-open-hint">↗ Open Map</span></a>
+</div>
     </form>
   </div>
 </section>
@@ -595,6 +719,6 @@ if(hasGsap){
 }
 })();
 </script>
-<script src="custom.js?v=20261128"></script>
+<script src="custom.js?v=202611282"></script>
 </body>
 </html>
